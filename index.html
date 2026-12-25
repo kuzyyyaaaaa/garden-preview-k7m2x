@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&family=Yeseva+One&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body class="intro">
 
@@ -28,9 +28,6 @@
   <nav>
     <a class="nav-link" href="#stay" data-i="navStay"></a>
     <a class="nav-link" href="#place" data-i="navPlace"></a>
-    <div class="lang" role="group" aria-label="Language">
-      <button type="button" data-lang="en">EN</button><button type="button" data-lang="ru">RU</button>
-    </div>
     <a class="btn small" href="#contact" data-i="book"></a>
   </nav>
 </header>
@@ -39,10 +36,10 @@
 <section id="garden" class="stage">
   <div class="pan" tabindex="-1">
     <div class="scene">
-      <img class="still" src="img/garden.webp" width="2560" height="1440" data-alt="altGarden" alt="" fetchpriority="high">
+      <img class="still" src="img/garden-4k.webp" width="3840" height="2160" data-alt="altGarden" alt="" fetchpriority="high">
       <svg class="roofs" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true"></svg>
       <div class="pins"></div>
-      <video class="flight" muted playsinline preload="auto" poster="img/gate.webp" aria-hidden="true" tabindex="-1"></video>
+      <video class="flight" muted playsinline preload="auto" poster="img/pool.webp" aria-hidden="true" tabindex="-1"></video>
     </div>
   </div>
   <div class="hero-copy">
@@ -133,9 +130,18 @@
     <ul class="chips"></ul>
     <p class="price"></p>
     <form class="dates">
-      <label><span data-i="in"></span><input type="date" name="in"></label>
-      <label><span data-i="out"></span><input type="date" name="out"></label>
+      <div><span data-i="in"></span><button type="button" class="day" data-day="in" aria-expanded="false"></button></div>
+      <div><span data-i="out"></span><button type="button" class="day" data-day="out" aria-expanded="false"></button></div>
       <label><span data-i="guests"></span><select name="n"></select></label>
+      <div class="cal" hidden>
+        <div class="cal-top">
+          <button type="button" class="cal-back" aria-label="Previous month"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <strong class="cal-name" aria-live="polite"></strong>
+          <button type="button" class="cal-on" aria-label="Next month"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+        <div class="cal-week" aria-hidden="true"><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span></div>
+        <div class="cal-days"></div>
+      </div>
     </form>
     <div class="cta">
       <a class="btn wa" target="_blank" rel="noopener" id="card-wa"></a>
@@ -145,6 +151,6 @@
   </div>
 </dialog>
 
-<script src="app.js"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>

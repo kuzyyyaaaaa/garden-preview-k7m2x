@@ -4,8 +4,7 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 const body = document.body, mobile = matchMedia('(max-width:820px)'), calm = matchMedia('(prefers-reduced-motion:reduce)');
 
 /* ---------- texts ---------- */
-const T = {
-en: {
+const t = {
   navStay:'Bungalows', navPlace:'Location', book:'Book', skip:'Skip intro', replay:'Watch the flight again',
   h1:'Your own bungalow in the garden', hint:'Choose a roof to look inside and book', hintM:'Swipe the garden, tap a number to look inside',
   wH:'A house of your own, with a veranda', wP:'Twelve separate bungalows stand around the pool under old trees and coconut palms. Each has a living room, a bedroom and a wide veranda where mornings start with birds and the odd squirrel.',
@@ -17,46 +16,23 @@ en: {
   near:[['8–11 min walk','Kamala Beach'],['7 min walk','Phuket FantaSea'],['14 min walk','Big C Market'],['40–45 min drive','Phuket Airport']],
   cH:'Tell us your dates, we will find you a bungalow', cP:'Write on WhatsApp or call. You talk to the people who run the garden, not to a booking centre.',
   foot:'Design concept, not the official website. The garden view and the flight were created from photos of the property, bungalow numbers and types on the view are sample placement.',
-  in:'Check-in', out:'Check-out', guests:'Guests', call:'Call us', wa:'Message us on WhatsApp', waBook:'Book on WhatsApp',
+  pick:'Add date', in:'Check-in', out:'Check-out', guests:'Guests', call:'Call us', wa:'Message us on WhatsApp', waBook:'Book on WhatsApp',
   cardNote:'Check-in from 14:00, check-out until 11:00. Sample number and type for this concept.',
   bung:'Bungalow', upto:n=>`up to ${n} guests`, from:'from', night:'per night', look:'Look inside', photo:'Photo',
   close:'Close', prev:'Previous photo', next:'Next photo',
   altGarden:'View over the garden, the pool and twelve bungalows', altVeranda:'Bungalow veranda with white columns', altPool:'Swimming pool in the garden', altPalms:'Coconut palms in the garden',
   chips:['Garden and hill view','Air conditioning','Veranda with loungers','Fast free Wi-Fi','Smart TV','Fridge and kettle','Shower, hairdryer','Safe'],
   hello:'Hello! I would like to book', d1:'check-in', d2:'check-out', g:'guests', hello0:'Hello! I would like to stay at Kamala Garden Bungalows. Is anything available?'
-},
-ru: {
-  navStay:'Бунгало', navPlace:'Где мы', book:'Бронь', skip:'Пропустить', replay:'Посмотреть пролёт ещё раз',
-  h1:'Ваше бунгало в тропическом саду', hint:'Выберите домик, чтобы заглянуть внутрь и забронировать', hintM:'Листайте сад и нажмите на номер домика',
-  wH:'Свой домик с верандой', wP:'Двенадцать отдельных бунгало стоят вокруг бассейна, в тени деревьев и кокосовых пальм. В каждом гостиная, спальня и широкая веранда, где утро начинается с птиц, а иногда и с белки.',
-  s1n:'9,3', s1:'на Booking, 117 отзывов', s2n:'4,9', s2:'в Google, 99 отзывов', s3:'в каждом бунгало',
-  tH:'Три вида бунгало', priceNote:'Ориентировочные цены с Booking на 12–14 января 2027. Точная цена зависит от дат, спросите в WhatsApp.',
-  hH:'О вас позаботится Mr. Singh', hP:'Гости снова и снова вспоминают его по имени. Он приветливый и помогает с любыми вопросами.',
-  said:['Тихо и зелено, здесь правда отдыхаешь','Очень чисто и лучше, чем на фото','Бунгало большие, а веранды огромные'], saidNote:'О чём гости чаще всего пишут на Booking, нашими словами.',
-  pH:'Всё рядом, но без шума', map:'Открыть в Google Maps',
-  near:[['8–11 мин пешком','Пляж Камала'],['7 мин пешком','Phuket FantaSea'],['14 мин пешком','Big C Market'],['40–45 мин на машине','Аэропорт Пхукета']],
-  cH:'Напишите даты, и мы подберём вам бунгало', cP:'Пишите в WhatsApp или звоните. Вам ответят те, кто сам ухаживает за этим садом, а не колл-центр.',
-  foot:'Концепт дизайна, не официальный сайт. Вид на сад и пролёт созданы по фотографиям отеля, номера и типы домиков на виде расставлены для примера.',
-  in:'Заезд', out:'Выезд', guests:'Гости', call:'Позвонить', wa:'Написать в WhatsApp', waBook:'Забронировать в WhatsApp',
-  cardNote:'Заезд с 14:00, выезд до 11:00. Номер и тип домика указаны для примера.',
-  bung:'Бунгало', upto:n=>`до ${n} гостей`, from:'от', night:'за ночь', look:'Заглянуть внутрь', photo:'Фото',
-  close:'Закрыть', prev:'Предыдущее фото', next:'Следующее фото',
-  altGarden:'Вид на сад, бассейн и двенадцать бунгало', altVeranda:'Веранда бунгало с белыми колоннами', altPool:'Бассейн в саду', altPalms:'Кокосовые пальмы в саду',
-  chips:['Вид на сад и холмы','Кондиционер','Веранда с лежаками','Быстрый Wi-Fi','Смарт-ТВ','Холодильник и чайник','Душ и фен','Сейф'],
-  hello:'Здравствуйте! Хочу забронировать', d1:'заезд', d2:'выезд', g:'гостей', hello0:'Здравствуйте! Хочу остановиться в Kamala Garden Bungalows. Есть свободные бунгало?'
-}};
+};
 
 /* ---------- bungalows ---------- */
 const TYPES = {
   garden:{ max:4, price:8900, pics:[51,28,59,52,27,50,65],
-    en:['Garden','One double bed and a futon','For two, or a family with a small child. Wicker chairs, a cool bedroom and the pool a few steps from the veranda.'],
-    ru:['Garden','Двуспальная кровать и футон','Для двоих или семьи с малышом. Плетёные кресла, прохладная спальня и бассейн в нескольких шагах от веранды.'] },
+    text:['Garden','One double bed and a futon','For two, or a family with a small child. Wicker chairs, a cool bedroom and the pool a few steps from the veranda.'] },
   deluxe:{ max:6, price:9300, pics:[88,95,81,94,87,83,65],
-    en:['Deluxe','One double bed and two sofa beds','A bright living room with wide windows onto the palms, and two sofa beds for friends or children.'],
-    ru:['Deluxe','Двуспальная кровать и два дивана-кровати','Светлая гостиная с большими окнами на пальмы и два дивана-кровати для друзей или детей.'] },
+    text:['Deluxe','One double bed and two sofa beds','A bright living room with wide windows onto the palms, and two sofa beds for friends or children.'] },
   family:{ max:9, price:9800, pics:[107,99,66,105,108,102,110],
-    en:['Family','One double bed and four sofa beds','Room for the whole family: a long living room, four sofa beds and a veranda where everyone fits.'],
-    ru:['Family','Двуспальная кровать и четыре дивана-кровати','Место для всей семьи: длинная гостиная, четыре дивана-кровати и веранда, где поместятся все.'] }
+    text:['Family','One double bed and four sofa beds','Room for the whole family: a long living room, four sofa beds and a veranda where everyone fits.'] }
 };
 // roof outlines on the 1600×900 garden view, pin position
 const HOUSES = [
@@ -74,12 +50,6 @@ const HOUSES = [
   ['garden','912,330 970,372 905,374',932,358]
 ];
 
-let lang = (() => {
-  const q = new URLSearchParams(location.search).get('lang');
-  if (T[q]) return q;
-  try { const s = localStorage.getItem('kgb-lang'); if (T[s]) return s; } catch {}
-  return /^(ru|kk|uz|be|uk)/i.test(navigator.language) ? 'ru' : 'en';
-})();
 let current = null;
 
 const money = n => '฿' + n.toLocaleString('en-US');
@@ -127,8 +97,17 @@ function centre() { if (mobile.matches && current === null) pan.scrollLeft = (sc
 function playIntro() {
   body.classList.add('intro'); scrollTo({ top: 0, behavior: 'instant' }); centre();
   video.currentTime = 0;
-  clearTimeout(timer); timer = setTimeout(() => { if (video.currentTime < .1) endIntro(); }, 9000);
-  Promise.resolve(video.play()).catch(endIntro);
+  clearTimeout(timer);
+  // start once enough has loaded to play without stalling; on a slow line show the garden instead
+  const go = () => {
+    video.removeEventListener('canplaythrough', go); clearTimeout(timer);
+    if (!body.classList.contains('intro')) return;
+    if (video.readyState < 3) return endIntro();
+    timer = setTimeout(() => { if (video.currentTime < .1) endIntro(); }, 5000);
+    Promise.resolve(video.play()).catch(endIntro);
+  };
+  if (video.readyState > 3) go();
+  else { video.addEventListener('canplaythrough', go); timer = setTimeout(go, 10000); }
 }
 video.addEventListener('ended', endIntro);
 video.addEventListener('error', endIntro);
@@ -142,10 +121,11 @@ new ResizeObserver(centre).observe(scene);
 const card = $('.card'), track = $('.gal-track'), form = $('.dates'), waBtn = $('#card-wa');
 const iso = d => new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
 const addDay = s => { const d = new Date(s + 'T12:00'); d.setDate(d.getDate() + 1); return iso(d); };
-const nice = s => s.split('-').reverse().join('.');
+const nice = s => { const [y, m, d] = s.split('-'); return `${+d} ${MONTHS[m - 1].slice(0, 3)} ${y}`; };
 
 function openCard(i) {
   if (current !== null) light(current, false);
+  side = null; drawCal();
   current = i; fillCard(); body.classList.add('zoomed');
   light(i, true);
   if (!card.open) card.showModal();
@@ -153,7 +133,7 @@ function openCard(i) {
   track.scrollLeft = 0; card.scrollTop = 0; count();
 }
 function fillCard() {
-  const t = T[lang], key = HOUSES[current][0], y = TYPES[key], [name, beds, desc] = y[lang];
+  const key = HOUSES[current][0], y = TYPES[key], [name, beds, desc] = y.text;
   $('#card-title').textContent = `${t.bung} ${current + 1}`;
   $('.card-type').textContent = `${name}, 50 m², ${t.upto(y.max)}`;
   $('.card-desc').textContent = `${desc} ${beds}.`;
@@ -170,14 +150,57 @@ function fillCard() {
   message();
 }
 function message() {
-  const t = T[lang], name = TYPES[HOUSES[current][0]][lang][0], today = iso(new Date());
-  form.in.min = today; form.out.min = addDay(form.in.value || today);
-  if (form.in.value && form.out.value && form.out.value <= form.in.value) form.out.value = addDay(form.in.value);
+  const name = TYPES[HOUSES[current][0]].text[0];
+  for (const k of ['in', 'out']) {
+    const b = $(`[data-day=${k}]`);
+    b.textContent = stay[k] ? nice(stay[k]) : t.pick; b.classList.toggle('empty', !stay[k]);
+    b.setAttribute('aria-label', `${t[k]}: ${b.textContent}`);
+  }
   let m = `${t.hello} ${t.bung.toLowerCase()} ${current + 1} (${name})`;
-  if (form.in.value) m += `, ${t.d1} ${nice(form.in.value)}`;
-  if (form.out.value) m += `, ${t.d2} ${nice(form.out.value)}`;
+  if (stay.in) m += `, ${t.d1} ${nice(stay.in)}`;
+  if (stay.out) m += `, ${t.d2} ${nice(stay.out)}`;
   waBtn.href = wa(`${m}, ${t.g}: ${form.n.value}.`);
 }
+
+/* calendar: our own, because the browser's date field follows the visitor's system language */
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const cal = $('.cal'), stay = { in: '', out: '' };
+let side = null, month = null;
+function openCal(k) {
+  side = side === k ? null : k;
+  if (side) { const d = new Date((stay[k] || stay.in || iso(new Date())) + 'T12:00'); month = new Date(d.getFullYear(), d.getMonth(), 1, 12); }
+  drawCal();
+}
+function drawCal() {
+  cal.hidden = !side;
+  $$('[data-day]').forEach(b => b.setAttribute('aria-expanded', b.dataset.day === side));
+  if (!side) return;
+  const today = iso(new Date()), min = side === 'out' ? addDay(stay.in || today) : today;
+  $('.cal-name').textContent = `${MONTHS[month.getMonth()]} ${month.getFullYear()}`;
+  $('.cal-back').disabled = iso(month).slice(0, 7) <= today.slice(0, 7);
+  const y = month.getFullYear(), mo = month.getMonth(), days = new Date(y, mo + 1, 0).getDate();
+  $('.cal-days').replaceChildren(...Array.from({ length: days }, (_, n) => {
+    const b = document.createElement('button'), day = iso(new Date(y, mo, n + 1, 12));
+    b.type = 'button'; b.textContent = n + 1; b.disabled = day < min; b.dataset.d = day;
+    b.setAttribute('aria-label', nice(day));
+    if (!n) b.style.gridColumnStart = (month.getDay() + 6) % 7 + 1;
+    b.classList.toggle('end', day === stay.in || day === stay.out);
+    b.classList.toggle('mid', !!stay.in && day > stay.in && day < stay.out);
+    return b;
+  }));
+}
+$$('[data-day]').forEach(b => b.addEventListener('click', () => openCal(b.dataset.day)));
+$('.cal-back').addEventListener('click', () => { month.setMonth(month.getMonth() - 1); drawCal(); });
+$('.cal-on').addEventListener('click', () => { month.setMonth(month.getMonth() + 1); drawCal(); });
+$('.cal-days').addEventListener('click', e => {
+  const day = e.target.dataset.d; if (!day) return;
+  const was = side; stay[side] = day;
+  if (stay.out && stay.out <= stay.in) stay.out = '';
+  side = null;
+  if (was === 'in' && !stay.out) openCal('out'); else drawCal();
+  message();
+  $(`[data-day=${side || was}]`).focus();
+});
 form.addEventListener('input', message);
 form.addEventListener('submit', e => e.preventDefault());
 const at = () => Math.round(track.scrollLeft / track.clientWidth);
@@ -195,40 +218,33 @@ card.addEventListener('close', () => {
   body.classList.remove('zoomed'); scene.style.transform = '';
 });
 
-/* ---------- language ---------- */
+/* ---------- fill in texts ---------- */
 function render() {
-  const t = T[lang];
-  document.documentElement.lang = lang;
   $$('[data-i]').forEach(e => e.textContent = t[e.dataset.i]);
   $('.hero-copy p').textContent = mobile.matches ? t.hintM : t.hint;
   $$('[data-alt]').forEach(e => e.alt = t[e.dataset.alt]);
   $$('[data-aria]').forEach(e => e.setAttribute('aria-label', t[e.dataset.aria]));
-  $$('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
   $$('[data-wa]').forEach(a => { a.textContent = t.wa; a.href = wa(t.hello0); });
   waBtn.textContent = t.waBook;
   $('[data-list=said]').replaceChildren(...t.said.map(s => Object.assign(document.createElement('li'), { textContent: s })));
   $('[data-list=near]').innerHTML = t.near.map(([v, k]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
   [...pins.children].forEach((b, i) => {
-    const y = TYPES[HOUSES[i][0]], label = `${y[lang][0]}, ${t.from} ${money(y.price)}`;
+    const y = TYPES[HOUSES[i][0]], label = `${y.text[0]}, ${t.from} ${money(y.price)}`;
     b.innerHTML = `<span>${i + 1}</span><span class="more">${label}</span>`;
     b.setAttribute('aria-label', `${t.bung} ${i + 1}, ${label}`);
   });
   $('.types').replaceChildren(...Object.entries(TYPES).map(([key, y]) => {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'type';
-    b.innerHTML = `<img src="img/p${y.pics[0]}.webp" alt="" loading="lazy"><h3>${y[lang][0]}</h3><span class="meta">${y[lang][1]}, ${t.upto(y.max)}</span><span class="from">${t.from} ${money(y.price)} ${t.night}</span><span class="go">${t.look}</span>`;
+    b.innerHTML = `<img src="img/p${y.pics[0]}.webp" alt="" loading="lazy"><h3>${y.text[0]}</h3><span class="meta">${y.text[1]}, ${t.upto(y.max)}</span><span class="from">${t.from} ${money(y.price)} ${t.night}</span><span class="go">${t.look}</span>`;
     b.addEventListener('click', () => openCard(HOUSES.findIndex(h => h[0] === key)));
     return b;
   }));
-  if (current !== null) fillCard();
 }
-$$('[data-lang]').forEach(b => b.addEventListener('click', () => {
-  lang = b.dataset.lang; try { localStorage.setItem('kgb-lang', lang); } catch {}
-  render();
-}));
 mobile.addEventListener('change', () => { render(); centre(); });
 render();
 
 /* ---------- start ---------- */
-video.src = mobile.matches ? 'img/flight-m.mp4' : 'img/flight.mp4';
+// 4K for large and dense screens, 2K for the rest
+video.src = !mobile.matches && scene.offsetWidth * devicePixelRatio > 2600 ? 'img/flight-4k.mp4' : 'img/flight-2k.mp4';
 if (calm.matches || location.hash.length > 1) endIntro(); else playIntro();
 })();
