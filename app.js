@@ -5,7 +5,7 @@ const body = document.body, mobile = matchMedia('(max-width:820px)'), calm = mat
 
 /* ---------- texts ---------- */
 const t = {
-  navStay:'Bungalows', navPlace:'Location', book:'Book', skip:'Skip intro', replay:'Watch the flight again',
+  navStay:'Bungalows', navPlace:'Location', book:'Book', skip:'Skip intro', play:'Play the flight', replay:'Watch the flight again',
   h1:'Your own bungalow in the garden', hint:'Choose a roof to look inside and book', hintM:'Swipe the garden, tap a number to look inside',
   wH:'A house of your own, with a veranda', wP:'Twelve separate bungalows stand around the pool under old trees and coconut palms. Each has a living room, a bedroom and a wide veranda where mornings start with birds and the odd squirrel.',
   s1n:'9.3', s1:'on Booking, 117 reviews', s2n:'4.9', s2:'on Google, 99 reviews', s3:'in every bungalow',
@@ -86,8 +86,8 @@ let timer;
 function endIntro() {
   if (!body.classList.contains('intro')) return;
   clearTimeout(timer);
-  body.classList.remove('intro');
-  setTimeout(() => video.pause(), 900);
+  body.classList.remove('intro', 'blocked');
+  setTimeout(() => { if (!body.classList.contains('intro')) video.pause(); }, 900);
   if (!calm.matches) HOUSES.forEach((_, i) => {
     setTimeout(() => light(i, true), 900 + i * 90);
     setTimeout(() => current !== i && light(i, false), 1500 + i * 90);
@@ -96,23 +96,21 @@ function endIntro() {
 function centre() { if (mobile.matches && current === null) pan.scrollLeft = (scene.offsetWidth - pan.clientWidth) / 2; }
 function playIntro() {
   body.classList.add('intro'); scrollTo({ top: 0, behavior: 'instant' }); centre();
-  video.currentTime = 0;
+  body.classList.remove('blocked');
+  if (video.currentTime) video.currentTime = 0;
   clearTimeout(timer);
-  // start once enough has loaded to play without stalling; on a slow line show the garden instead
-  const go = () => {
-    video.removeEventListener('canplaythrough', go); clearTimeout(timer);
-    if (!body.classList.contains('intro')) return;
-    if (video.readyState < 3) return endIntro();
-    timer = setTimeout(() => { if (video.currentTime < .1) endIntro(); }, 5000);
-    Promise.resolve(video.play()).catch(endIntro);
-  };
-  if (video.readyState > 3) go();
-  else { video.addEventListener('canplaythrough', go); timer = setTimeout(go, 10000); }
+  // play() straight away: iPhones load nothing until they are told to play
+  timer = setTimeout(() => { if (video.currentTime < .1) endIntro(); }, 15000);
+  Promise.resolve(video.play()).catch(e => {
+    if (e.name !== 'NotAllowedError') return;
+    clearTimeout(timer); body.classList.add('blocked'); // battery saver: wait for a tap
+  });
 }
 video.addEventListener('ended', endIntro);
 video.addEventListener('error', endIntro);
 $('.skip').addEventListener('click', endIntro);
 $('.replay').addEventListener('click', playIntro);
+$('.play').addEventListener('click', playIntro);
 addEventListener('keydown', e => { if (e.key === 'Escape') endIntro(); });
 addEventListener('wheel', e => { if (e.deltaY > 20) endIntro(); }, { passive: true });
 new ResizeObserver(centre).observe(scene);
@@ -244,7 +242,9 @@ mobile.addEventListener('change', () => { render(); centre(); });
 render();
 
 /* ---------- start ---------- */
-// 4K for large and dense screens, 2K for the rest
-video.src = !mobile.matches && scene.offsetWidth * devicePixelRatio > 2600 ? 'img/flight-4k.mp4' : 'img/flight-2k.mp4';
+// upright phones get a lighter 3:4 cut, large and dense screens 4K, the rest 2K
+const tall = mobile.matches && innerHeight > innerWidth;
+video.classList.toggle('tall', tall);
+video.src = `img/flight-${tall ? 'phone' : scene.offsetWidth * devicePixelRatio > 2600 && !mobile.matches ? '4k' : '2k'}.mp4`;
 if (calm.matches || location.hash.length > 1) endIntro(); else playIntro();
 })();
